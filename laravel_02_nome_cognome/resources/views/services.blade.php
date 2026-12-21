@@ -1,12 +1,30 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Nostri Servizi</title>
+</head>
+<body>
 
-@section('titolo', 'Servizi')
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ route('homepage') }}">Home</a></li>
+                <li><a href="{{ route('chi-siamo') }}">Chi siamo</a></li>
+                <li><a href="{{ route('servizi') }}">Servizi</a></li>
+            </ul>
+        </nav>
+    </header>
 
-@section('contenuto')
-    <h1>Servizi</h1>
-    <ul>
-        <li>Schede dei giochi più importanti</li>
-        <li>Approfondimenti sulle storie e sui personaggi</li>
-        <li>Consigli su da quale gioco iniziare</li>
-    </ul>
-@endsection
+    <main>
+        <h1>I Nostri Servizi Pirate-Tech</h1>
+        <ul>
+            <li>Mappatura delle rotte navali nei Caraibi</li>
+            <li>Ricerca di forzieri e tesori nascosti</li>
+            <li>Sviluppo di applicazioni web con Laravel</li>
+        </ul>
+    </main>
+
+</body>
+</html>

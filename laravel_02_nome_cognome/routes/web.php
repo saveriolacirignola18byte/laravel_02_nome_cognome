@@ -4,49 +4,40 @@ use Illuminate\Support\Facades\Route;
 
 $articles = [
     1 => [
-        'title' => 'Final Fantasy VII',
-        'year' => 1997,
-        'genre' => 'JRPG',
-        'text' => 'Uscito nel 1997 per PlayStation, è uno dei capitoli più amati della serie. Il protagonista è Cloud Strife, un ex soldato che si unisce a un gruppo di ribelli contro la compagnia Shinra.',
+        'id' => 1,
+        'title' => 'La Maledizione della Prima Luna',
+        'captain' => 'Jack Sparrow',
+        'ship' => 'Perla Nera',
+        'description' => 'Il capitano Jack Sparrow tenta di riprendersi la Perla Nera rubata dal malvagio capitan Barbossa.',
     ],
     2 => [
-        'title' => 'Chrono Trigger',
-        'year' => 1995,
-        'genre' => 'JRPG',
-        'text' => 'Uscito nel 1995 per Super Nintendo, racconta un viaggio nel tempo: un gruppo di eroi attraversa epoche diverse per fermare una catastrofe.',
+        'id' => 2,
+        'title' => 'La Maledizione del Forziere Fantasma',
+        'captain' => 'Davy Jones',
+        'ship' => 'Olandese Volante',
+        'description' => 'Jack Sparrow deve saldare il suo debito di sangue con il terribile Davy Jones, signore dei mari.',
     ],
     3 => [
-        'title' => 'Kingdom Hearts',
-        'year' => 2002,
-        'genre' => 'Action RPG',
-        'text' => 'Nasce dall’incontro tra personaggi Square Enix e personaggi Disney. Il protagonista Sora viaggia tra mondi diversi insieme a Paperino e Pippo.',
-    ],
-    4 => [
-        'title' => 'Dragon Quest XI',
-        'year' => 2017,
-        'genre' => 'JRPG',
-        'text' => 'Fa parte di una serie molto famosa in Giappone, con i personaggi disegnati da Akira Toriyama. Il protagonista è un eroe con un destino speciale, in viaggio per salvare il mondo.',
-    ],
-    5 => [
-        'title' => 'NieR:Automata',
-        'year' => 2017,
-        'genre' => 'Action RPG',
-        'text' => 'Sviluppato da PlatinumGames e pubblicato da Square Enix, è diretto da Yoko Taro. Si controllano androidi che combattono per riconquistare la Terra.',
+        'id' => 3,
+        'title' => 'Ai Confini del Mondo',
+        'captain' => 'Hector Barbossa',
+        'ship' => 'Perla Nera',
+        'description' => 'I Pirati Nobili si uniscono per salvare Jack dallo scrigno di Davy Jones e affrontare la flotta inglese.',
     ],
 ];
 
 Route::get('/', function () use ($articles) {
-    return view('homepage', ['articles' => $articles]);
+    return view('welcome', ['articles' => $articles]);
 })->name('homepage');
 
-Route::view('/chi-siamo', 'about')->name('about');
+Route::view('/chi-siamo', 'about')->name('chi-siamo');
 
-Route::view('/servizi', 'services')->name('services');
+Route::view('/servizi', 'services')->name('servizi');
 
 Route::get('/articoli/{id}', function (string $id) use ($articles) {
-    if (!array_key_exists($id, $articles)) {
+    if (! array_key_exists($id, $articles)) {
         abort(404);
     }
 
-    return view('article', ['article' => $articles[$id]]);
-})->name('article');
+    return view('details', ['article' => $articles[$id]]);
+})->whereNumber('id')->name('dettaglio.articolo');
